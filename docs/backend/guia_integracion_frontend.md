@@ -15,6 +15,7 @@ PYTHONPATH=. uv run --project .. uvicorn app.main:app --port 8000
 - Documentación interactiva: `http://localhost:8000/docs` (solo si `DOCS_HABILITADOS=true`).
 - Comprobación rápida: `GET http://localhost:8000/api/v1/salud` → `{"estado":"ok","modelos_cargados":["cnn","qcnn"],"version_api":"1.1.0"}`.
 - `modelos_cargados` dice qué modelos hay: si no aparece `qcnn`, el servidor está con `QCNN_MODO=desactivada` y su bloque llegará como `no_disponible`.
+- **Requisitos:** `uv sync` en la raíz del repo (instala PyTorch y Qiskit) y `git pull` de `main`. Los modelos entrenados ya vienen en `modelos_entrenados/` (`cnn1d_final.pt` y `qcnn_final.pt`, cada uno con su `.json`): no hay que entrenar nada.
 - Los modelos se cargan **una vez al arrancar**; el arranque con la QCNN tarda más porque importa Qiskit.
 
 ## 2. Endpoints
@@ -83,7 +84,7 @@ Los códigos `NO_AUTORIZADO`, `DEMASIADAS_PETICIONES`, `SERVICIO_OCUPADO` y `SOL
 | `HOSTS_PERMITIDOS` | `localhost,127.0.0.1` | Hosts aceptados. Otro host da `400 Invalid host header`. |
 | `API_KEY` | sin definir | Si se define (mínimo 20 caracteres), `/analisis` y `/modelos` exigen `X-API-Key`. |
 | `MODELO_SIMULADO` | `false` | `true` usa una CNN falsa (para probar sin PyTorch); sus resultados **no son reales**. |
-| `QCNN_MODO` | `desactivada` (en el código) | `real` carga la QCNN; `maqueta` una falsa; `desactivada` devuelve `no_disponible`. `.env.example` ya trae `real`. |
+| `QCNN_MODO` | `real` | `real` carga la QCNN entrenada de `modelos_entrenados/qcnn_final.pt` (no hay que reentrenar); `maqueta` una falsa; `desactivada` devuelve `no_disponible`. |
 | `MAX_ANALISIS_SIMULTANEOS` | `2` | Tope de análisis a la vez (si se pasa: `503`). |
 | `LIMITE_PETICIONES_POR_MINUTO` | `30` | Por IP (si se pasa: `429`). |
 | `DOCS_HABILITADOS` | `true` | Publica `/docs`. Para producción conviene `false`. |

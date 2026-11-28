@@ -26,7 +26,7 @@ class Ajustes(BaseSettings):
     
     ruta_modelo_cnn: Path = DIR_BACKEND.parent / "modelos_entrenados" / "cnn1d_final.pt"
     torch_hilos: int = Field(default=4, ge=1, le=64)
-    qcnn_modo: Literal["desactivada", "maqueta", "real"] = "desactivada"
+    qcnn_modo: Literal["desactivada", "maqueta", "real"] = "real"  # el modelo viene en modelos_entrenados/
     ruta_modelo_qcnn: Path = DIR_BACKEND.parent / "modelos_entrenados" / "qcnn_final.pt"
 
     @property
